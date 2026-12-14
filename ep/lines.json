@@ -1,0 +1,74 @@
+[
+ {
+  "text": "In this town, if your mailbox flag goes up at night, you never open it.",
+  "tag": "rule",
+  "start": 0.3,
+  "end": 4.112208333333333
+ },
+ {
+  "text": "Mr. Dale opened his.",
+  "tag": "ex1",
+  "start": 4.562208333333333,
+  "end": 6.339041666666667
+ },
+ {
+  "text": "A letter, in his own handwriting. Dated tomorrow.",
+  "tag": "ex1b",
+  "start": 6.489041666666666,
+  "end": 9.282250000000001
+ },
+ {
+  "text": "Nobody's seen him since.",
+  "tag": "ex1c",
+  "start": 9.48225,
+  "end": 11.156166666666667
+ },
+ {
+  "text": "Mrs. Penn opened hers.",
+  "tag": "ex2",
+  "start": 11.606166666666667,
+  "end": 13.320458333333333
+ },
+ {
+  "text": "A photo of her bed. Taken from under it.",
+  "tag": "ex2b",
+  "start": 13.470458333333333,
+  "end": 15.80775
+ },
+ {
+  "text": "Old Gus opened his. It was empty.",
+  "tag": "ex3",
+  "start": 16.257749999999998,
+  "end": 18.483583333333332
+ },
+ {
+  "text": "Then the flag went down.",
+  "tag": "ex3b",
+  "start": 18.683583333333335,
+  "end": 20.349833333333336
+ },
+ {
+  "text": "So did Gus.",
+  "tag": "ex3c",
+  "start": 20.499833333333335,
+  "end": 21.518375000000002
+ },
+ {
+  "text": "But Milo? Milo opens every mailbox on the street.",
+  "tag": "milo",
+  "start": 22.068375000000003,
+  "end": 25.252750000000002
+ },
+ {
+  "text": "Because Milo is the one who fills them.",
+  "tag": "milo2",
+  "start": 25.502750000000002,
+  "end": 27.724708333333336
+ },
+ {
+  "text": "Oh. And yours? Your flag is up.",
+  "tag": "final",
+  "start": 28.824708333333337,
+  "end": 30.784208333333336
+ }
+]

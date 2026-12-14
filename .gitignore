@@ -1,0 +1,7 @@
+ep/fr/
+ep/test/
+ep/*.mp4
+ep/*.wav
+ep/*.log
+ep/fonts/
+__pycache__/
