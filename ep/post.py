@@ -1,9 +1,9 @@
 import json, os, sys, math, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-FPS = 30; W, H = 1080, 1920; DUR = 31.6; NF = int(round(DUR * FPS))
+FPS = 30; W, H = 1080, 1920; DUR = 33.6; NF = int(round(DUR * FPS))
 def F(t): return int(round(t * FPS)) + 1
-SH = [("A", 0.0, 4.45), ("B", 4.45, 6.45), ("C1", 6.45, 9.4), ("C2", 9.4, 11.55), ("D1", 11.55, 13.4), ("D2", 13.4, 16.15),
-      ("E1", 16.15, 18.6), ("E2", 18.6, 22.0), ("F1", 22.0, 25.4), ("F2", 25.4, 28.7), ("G", 28.7, 31.0)]
+SH = [("A", 0.0, 4.9), ("B", 4.9, 6.7), ("C1", 6.7, 8.85), ("C2", 8.85, 11.7), ("D1", 11.7, 14.0), ("D2", 14.0, 16.9),
+      ("D3", 16.9, 19.4), ("E1", 19.4, 21.3), ("E2", 21.3, 23.9), ("F1", 23.9, 27.0), ("F2", 27.0, 29.6), ("G", 29.6, 33.0)]
 words = json.load(open("words.json")); EV = json.load(open("events.json"))
 STINGS = [(e["t"], 1.0 if e["k"] != "hit" else 0.5) for e in EV]
 fbig = ImageFont.truetype("fonts/Anton.ttf", 118)
@@ -18,9 +18,9 @@ grain_bank = [rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32) for _ in ran
 def src_for(f):
     """global frame f (1-based) -> rendered png"""
     t = (f - 1) / FPS
-    if t >= 31.0: return "fr/A/f_0001.png", "A", 0.0, None
+    if t >= 33.0: return "fr/A/f_0001.png", "A", 0.0, None
     for n, a, b in SH:
-        if a <= t < b or (n == "G" and t < 31.0 and t >= a):
+        if a <= t < b or (n == "G" and t < 33.0 and t >= a):
             fa = F(a); fb = F(b) - 1
             r = fa + 2 * ((f - fa) // 2); r = min(r, fb if (fb - fa) % 2 == 0 else fb - 1)
             return f"fr/{n}/f_{r:04d}.png", n, (t - a) / (b - a), (a, b)
@@ -92,7 +92,7 @@ def make_card(red):
     d.text((70, 205), "see you tomorrow.", font=hf, fill=ink)
     d.text((300, 340), "- Dale", font=hf, fill=ink)
     return c.rotate(-4, expand=True, resample=Image.BICUBIC)
-CARD = [make_card(False), make_card(True)]
+
 
 _POL = {}
 def polaroid():
@@ -109,41 +109,40 @@ def polaroid():
 def frame(f):
     t = (f - 1) / FPS
     p, shot, u, ab = src_for(f)
-    im = Image.open(p).convert("RGB").filter(ImageFilter.GaussianBlur(1.25))
+    im = Image.open(p).convert("RGB").filter(ImageFilter.GaussianBlur(1.0))
     im = im.resize((W, H), Image.LANCZOS)
     # slow eased push per shot
     ease = 0.5 - 0.5 * math.cos(math.pi * min(max(u, 0), 1))
-    z = 1.0 + 0.06 * ease if shot != "A" or t < 31.0 else 1.0
-    if t >= 31.0: z = 1.0
+    z = 1.0 + 0.06 * ease
+    if t >= 33.0: z = 1.0
     dx, dy, zj = jolt(t); z *= zj
     cw, ch = W / z, H / z; cx, cy = W / 2 + dx, H / 2 + dy
     im = im.crop((cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)).resize((W, H), Image.BILINEAR)
-    a = grade(im, warm=(shot == "D2")) * vig
-    if shot == "D2": a = a * 1.5
+    a = grade(im, warm=shot in ("E1", "E2")) * vig
     gn = np.asarray(Image.fromarray(((grain_bank[f % 8] * 0.5 + 0.5).clip(0, 1) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255 - 0.5
     a = a + gn[..., None] * 0.09
     # quick flash on big stings
     for ts, amp in STINGS:
         if amp >= 1 and 0 <= t - ts < 0.08: a = a * 1.35 + 0.03
     im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
-    if 13.4 <= t < 14.68:
+    if False:
         u2 = min(1, (t - 13.4) / 0.22); e2 = 1 - (1 - u2) ** 3; pc = polaroid()
         im.paste(pc, ((W - pc.width) // 2 + int(dx), int(430 + (1 - e2) * 1000 + dy)), pc)
-    if 7.5 <= t < 9.4:
+    if False:
         u2 = min(1, (t - 7.5) / 0.25); e2 = 1 - (1 - u2) ** 3
         card = CARD[1 if t >= 8.25 else 0]
         x = (W - card.width) // 2 + int(dx); y = int(560 + (1 - e2) * 900 + dy)
         im.paste(card, (x, y), card)
     d = ImageDraw.Draw(im)
-    if t < 4.45:
+    if t < 4.9:
         al = min(1, t / 0.2)
         # rule banner
         d.rounded_rectangle((70, 250, W - 70, 520), 26, fill=(10, 10, 14))
         draw_text_center(d, 268, "IN THIS TOWN...", frule, (255, 60, 50), 0)
-        draw_text_center(d, 352, "IF YOUR MAILBOX FLAG GOES UP", ImageFont.truetype("fonts/Anton.ttf", 56), (255, 255, 255), 0)
-        draw_text_center(d, 422, "AT NIGHT, NEVER OPEN IT.", ImageFont.truetype("fonts/Anton.ttf", 56), (255, 255, 255), 0)
+        draw_text_center(d, 352, "IF SOMEONE WAVES FROM A DARK", ImageFont.truetype("fonts/Anton.ttf", 56), (255, 255, 255), 0)
+        draw_text_center(d, 422, "WINDOW, NEVER WAVE BACK.", ImageFont.truetype("fonts/Anton.ttf", 56), (255, 255, 255), 0)
         draw_text_center(d, 545, "a fictional story", fsmall, (200, 200, 210), 3)
-    if t < 31.0: caption(d, t)
+    if t < 33.0: caption(d, t)
     return im
 
 if __name__ == "__main__":

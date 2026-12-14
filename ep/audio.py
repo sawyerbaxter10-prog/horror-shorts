@@ -1,6 +1,6 @@
 import numpy as np, soundfile as sf, json, pyloudnorm as pyln
 from scipy import signal
-SR=48000; DUR=31.6; N=int(SR*DUR); rng=np.random.default_rng(3)
+SR=48000; DUR=33.6; N=int(SR*DUR); rng=np.random.default_rng(3)
 v,vsr=sf.read('voice_raw.wav'); 
 v=signal.resample_poly(v,2,1)  # 24k->48k
 v=v[:N]; v=np.pad(v,(0,N-len(v)))
@@ -19,7 +19,7 @@ d=d*0.6+wind*0.6
 d*= (0.7+0.3*np.sin(2*np.pi*0.07*t))
 def fade(x,a,bb):
     e=np.ones(N); e[:int(a*SR)]=np.linspace(0,1,int(a*SR)); return x*e
-d=fade(d,1.2,0)
+d=fade(d,0.05,0)
 def burst(t0,kind):
     out=np.zeros(N); i=int(t0*SR); L=int(SR*2.5); tt=np.arange(L)/SR
     if kind=='hit':
@@ -47,7 +47,7 @@ fx=fx+0.35*signal.fftconvolve(fx,ir)[:N]
 qe=np.ones(N)
 for (a,bq,val) in [(27.7,27.95,0.08)]:
     pass
-qs=np.interp(t,[0,27.6,27.9,28.75,29.0,DUR],[1,1,0.06,0.06,0.5,0.5])
+qs=np.interp(t,[0,29.4,29.7,30.25,30.45,DUR],[1,1,0.05,0.05,0.45,0.45])
 # duck under voice
 venv=np.sqrt(signal.lfilter([1/2400],[1,-1+1/2400],v**2)); venv=signal.filtfilt(*signal.butter(1,6/(SR/2)),venv)
 duck=1-0.55*np.clip(venv/0.08,0,1)
@@ -62,4 +62,5 @@ for _ in range(3):
     mix=mix*g; L2=meter.integrated_loudness(mix); mix=pyln.normalize.loudness(mix,L2,-14.0)
 g=np.minimum(1,0.89/np.maximum(np.abs(mix),1e-6)); g=minimum_filter1d(g,481); g=uniform_filter1d(g,481); mix=np.clip(mix*g,-0.95,0.95)
 print('LUFS before',L,'after',meter.integrated_loudness(mix),'peak',np.max(np.abs(mix)))
+mix=mix*10**(-3.0/20)
 sf.write('mix.wav',np.stack([mix,mix],1).astype(np.float32),SR,subtype='PCM_24')
