@@ -1,74 +1,86 @@
 [
  {
-  "text": "In this town, if your mailbox flag goes up at night, you never open it.",
+  "text": "In this town, if your phone rings from your own number, you never pick up.",
   "tag": "rule",
   "start": 0.3,
-  "end": 4.112208333333333
+  "end": 3.9779999999999998
  },
  {
-  "text": "Mr. Dale opened his.",
+  "text": "Mr. Hale picked up.",
   "tag": "ex1",
-  "start": 4.562208333333333,
-  "end": 6.339041666666667
+  "start": 4.428,
+  "end": 5.982375
  },
  {
-  "text": "A letter, in his own handwriting. Dated tomorrow.",
+  "text": "His own voice whispered, don't turn around.",
   "tag": "ex1b",
-  "start": 6.489041666666666,
-  "end": 9.282250000000001
+  "start": 6.132375,
+  "end": 8.631208333333333
  },
  {
-  "text": "Nobody's seen him since.",
+  "text": "He turned around.",
   "tag": "ex1c",
-  "start": 9.48225,
-  "end": 11.156166666666667
+  "start": 8.831208333333334,
+  "end": 9.940833333333334
  },
  {
-  "text": "Mrs. Penn opened hers.",
+  "text": "Mrs. Ortiz picked up.",
   "tag": "ex2",
-  "start": 11.606166666666667,
-  "end": 13.320458333333333
+  "start": 10.440833333333334,
+  "end": 12.222166666666666
  },
  {
-  "text": "A photo of her bed. Taken from under it.",
+  "text": "She heard herself screaming.",
   "tag": "ex2b",
-  "start": 13.470458333333333,
-  "end": 15.80775
+  "start": 12.372166666666667,
+  "end": 13.937
  },
  {
-  "text": "Old Gus opened his. It was empty.",
+  "text": "From upstairs.",
+  "tag": "ex2c",
+  "start": 14.137,
+  "end": 15.04975
+ },
+ {
+  "text": "Old Burt let it ring. Forty times.",
   "tag": "ex3",
-  "start": 16.257749999999998,
-  "end": 18.483583333333332
+  "start": 15.54975,
+  "end": 17.849416666666666
  },
  {
-  "text": "Then the flag went down.",
+  "text": "Then his doorbell rang.",
   "tag": "ex3b",
-  "start": 18.683583333333335,
-  "end": 20.349833333333336
+  "start": 18.049416666666666,
+  "end": 19.630166666666664
  },
  {
-  "text": "So did Gus.",
+  "text": "It was him.",
   "tag": "ex3c",
-  "start": 20.499833333333335,
-  "end": 21.518375000000002
+  "start": 19.830166666666667,
+  "end": 20.738916666666668
  },
  {
-  "text": "But Milo? Milo opens every mailbox on the street.",
+  "text": "But Milo? Milo always picks up.",
   "tag": "milo",
-  "start": 22.068375000000003,
-  "end": 25.252750000000002
+  "start": 21.288916666666665,
+  "end": 23.396874999999998
  },
  {
-  "text": "Because Milo is the one who fills them.",
+  "text": "Last night, his own voice was crying.",
   "tag": "milo2",
-  "start": 25.502750000000002,
-  "end": 27.724708333333336
+  "start": 23.646874999999998,
+  "end": 25.91708333333333
  },
  {
-  "text": "Oh. And yours? Your flag is up.",
+  "text": "It said...",
+  "tag": "milo3",
+  "start": 26.11708333333333,
+  "end": 26.829416666666663
+ },
+ {
+  "text": "Please. Let me back in.",
   "tag": "final",
-  "start": 28.824708333333337,
-  "end": 30.784208333333336
+  "start": 27.929416666666665,
+  "end": 29.443583333333333
  }
 ]

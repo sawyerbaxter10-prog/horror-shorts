@@ -36,6 +36,12 @@ def burst(t0,kind):
         for f in [233,246.9,349,370,523,554]:
             s+=0.14*np.sin(2*np.pi*f*tt+rng.uniform(0,6))*np.exp(-tt*0.9)
         n=rng.standard_normal(L); s+=signal.lfilter(*signal.butter(2,[1500/(SR/2),9000/(SR/2)],'band'),n)*np.exp(-tt*3)*0.7
+    elif kind=='bell':
+        L=int(SR*2.5); tt=np.arange(L)/SR; s=np.zeros(L)
+        for off,f in [(0,659.3),(0.42,523.3)]:
+            i0=int(off*SR); u=tt[:L-i0]
+            s[i0:]+=0.35*(np.sin(2*np.pi*f*u)+0.4*np.sin(2*np.pi*f*2.76*u))*np.exp(-u*3)
+        s*=1.0
     s[:48]*=np.linspace(0,1,48)
     j=min(N,i+len(s)); out[i:j]+=s[:j-i]; return out
 EV=json.load(open('events.json'))
@@ -47,11 +53,17 @@ fx=fx+0.35*signal.fftconvolve(fx,ir)[:N]
 qe=np.ones(N)
 for (a,bq,val) in [(27.7,27.95,0.08)]:
     pass
-qs=np.interp(t,[0,27.6,27.9,28.75,29.0,DUR],[1,1,0.06,0.06,0.5,0.5])
+qs=np.interp(t,[0,26.7,27.0,27.85,28.1,DUR],[1,1,0.05,0.05,0.5,0.5])
 # duck under voice
 venv=np.sqrt(signal.lfilter([1/2400],[1,-1+1/2400],v**2)); venv=signal.filtfilt(*signal.butter(1,6/(SR/2)),venv)
 duck=1-0.55*np.clip(venv/0.08,0,1)
-bed=d*0.10*qs*duck + fx*0.35*np.maximum(duck,0.75)
+# phone buzz pulses during Burt's ignored calls
+bz=np.zeros(N)
+for k in range(5):
+    t0=15.7+k*0.48; i=int(t0*SR); L=int(0.28*SR); tt=np.arange(L)/SR
+    bz[i:i+L]+=np.sign(np.sin(2*np.pi*150*tt))*0.25*np.sin(np.pi*tt/0.28)
+bz=signal.lfilter(*signal.butter(2,900/(SR/2)),bz)
+bed=d*0.10*qs*duck + fx*0.35*np.maximum(duck,0.75) + bz*0.12
 mix=v*0.9+bed
 # end fade last 0.25s to avoid pop at loop
 mix*=np.interp(t,[0,0.03,DUR-0.25,DUR],[0,1,1,0.0])
@@ -62,4 +74,5 @@ for _ in range(3):
     mix=mix*g; L2=meter.integrated_loudness(mix); mix=pyln.normalize.loudness(mix,L2,-14.0)
 g=np.minimum(1,0.89/np.maximum(np.abs(mix),1e-6)); g=minimum_filter1d(g,481); g=uniform_filter1d(g,481); mix=np.clip(mix*g,-0.95,0.95)
 print('LUFS before',L,'after',meter.integrated_loudness(mix),'peak',np.max(np.abs(mix)))
-sf.write('mix.wav',np.stack([mix,mix],1).astype(np.float32),SR,subtype='PCM_24')
+mix=mix*10**(-3.01/20)
+sf.write("mix.wav",np.stack([mix,mix],1).astype(np.float32),SR,subtype='PCM_24')
