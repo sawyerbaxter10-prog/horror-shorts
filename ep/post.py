@@ -26,9 +26,9 @@ def src_for(f):
             return f"fr/{n}/f_{r:04d}.png", n, (t - a) / (b - a), (a, b)
     raise ValueError(t)
 
-def grade(im):
+def grade(im, warm=False):
     a = np.asarray(im).astype(np.float32) / 255
-    a = a * 1.3 * np.array([0.82, 0.95, 1.18]) + np.array([0.0, 0.006, 0.03])  # cool grade
+    a = a * 1.3 * (np.array([1.05, 0.98, 0.95]) if warm else np.array([0.82, 0.95, 1.18])) + np.array([0.0, 0.006, 0.03])  # cool grade
     lum = a.mean(2, keepdims=True); a = lum + (a - lum) * 1.15
     a = np.clip(a, 0, 1) ** 1.12
     return a
@@ -118,7 +118,7 @@ def frame(f):
     dx, dy, zj = jolt(t); z *= zj
     cw, ch = W / z, H / z; cx, cy = W / 2 + dx, H / 2 + dy
     im = im.crop((cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)).resize((W, H), Image.BILINEAR)
-    a = grade(im) * vig
+    a = grade(im, warm=(shot == "D2")) * vig
     if shot == "D2": a = a * 1.5
     gn = np.asarray(Image.fromarray(((grain_bank[f % 8] * 0.5 + 0.5).clip(0, 1) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255 - 0.5
     a = a + gn[..., None] * 0.09

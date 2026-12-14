@@ -25,7 +25,7 @@ def mat(name, col, emit=0.0, rough=0.8, ecol=None):
     _mats[name] = m; return m
 
 def box(name, loc, size, m, parent=None, rot=(0, 0, 0)):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0) if parent else loc, rotation=rot)
     o = bpy.context.active_object; o.name = name
     o.scale = size; bpy.ops.object.transform_apply(scale=True)
     o.data.materials.append(m)
@@ -59,8 +59,8 @@ C = dict(
     walk=mat("walk", (0.13, 0.13, 0.14)), line=mat("line", (0.5, 0.45, 0.2)),
     post=mat("post", (0.08, 0.08, 0.09)), mbox=mat("mbox", (0.12, 0.13, 0.15), rough=0.4),
     flag=mat("flag", (0.8, 0.03, 0.02), emit=0.6), lamp=mat("lamp", (1, 0.6, 0.25), emit=25),
-    win=mat("win", (1, 0.55, 0.2), emit=4), windark=mat("windark", (0.01, 0.01, 0.02)),
-    door=mat("door", (0.15, 0.07, 0.03)), paper=mat("paper", (0.8, 0.8, 0.75)),
+    win=mat("win", (1, 0.45, 0.12), emit=1.3, ecol=(1, 0.42, 0.1)), windark=mat("windark", (0.01, 0.01, 0.02)),
+    door=mat("door", (0.15, 0.07, 0.03)), paper=mat("paper", (0.45, 0.42, 0.36)),
     ink=mat("ink", (0.02, 0.03, 0.15)), skin=mat("skin", (0.85, 0.65, 0.45)),
     black=mat("black", (0.005, 0.005, 0.005)), moon=mat("moon", (0.8, 0.85, 1), emit=6),
     star=mat("star", (1, 1, 1), emit=30), tree=mat("tree", (0.02, 0.06, 0.03)),
@@ -317,9 +317,9 @@ bl = bpy.data.lights.new("bedL", "POINT"); bl.energy = 400; bl.shadow_soft_size 
 blo = bpy.data.objects.new("bedL", bl); S.collection.objects.link(blo); blo.location = (BX + 3.4, 3.3, 2.2)
 # Penn walks in through door to bedside (she's at BX in D2)
 appear(penn, 13.4, (BX + 0.3, 4.3, 0), -0.35, prev=PL, prz=PR)
-walk(penn, 13.4, 15.4, (BX + 0.3, 4.3, 0), (BX - 0.5, 1.5, 0), -0.28)
+walk(penn, 13.4, 15.4, (BX + 0.3, 4.3, 0), (BX - 0.6, 1.1, 0), -0.28)
 vis(tree_of(pl), 13.4, False)
-appear(penn, 16.15, OFF, -0.28, prev=(BX - 0.5, 1.5, 0))
+appear(penn, 16.15, OFF, -0.28, prev=(BX - 0.6, 1.1, 0))
 # Gus 16.15 - 22 at x=12
 gx, gy = 12 - 2.2, 2.9
 door(mP, 16.0, False, 0.05)
@@ -348,29 +348,29 @@ for mx in (-26.2,):
 # Close up F2 25.4-28.7 near Dale mailbox -14.2 (flag already up)
 appear(milo, 25.4, (-15.2, 1.7, 0), math.pi / 2, prev=(-17.5, 1.9, 0))
 pose(milo, "armR", 25.4, -20); pose(milo, "armR", 26.0, -75)
-ml = letter("milo_letter", milo["armR"], (0, -0.05, -1.15)); vis(tree_of(ml), 0, False); vis(tree_of(ml), 25.4, True); vis(tree_of(ml), 28.7, False)
+ml = letter("milo_letter", milo["armR"], (0, -0.05, -1.1)); ml.scale = (0.6, 1, 0.6); vis(tree_of(ml), 0, False); vis(tree_of(ml), 25.4, True); vis(tree_of(ml), 28.7, False)
 pose(milo, "head", 25.4, 0); pose(milo, "head", 26.6, 0, 0, 0); pose(milo, "head", 27.4, 0, 0, -85)
 mL.energy = 0; mL.keyframe_insert("energy", frame=F(26.9)); mL.energy = 6; mL.keyframe_insert("energy", frame=F(27.5))
 # G 28.7 - 31.0 : your house (south x=6) mailbox at 8.2,-8.1; milo stands beside, facing camera (-Y)
 yb = MB["S6"]
-appear(milo, 28.7, (9.3, -8.3, 0), 0, prev=(-15.2, 1.7, 0), prz=math.pi / 2)
+appear(milo, 28.7, (10.1, -8.3, 0), 0, prev=(-15.2, 1.7, 0), prz=math.pi / 2)
 pose(milo, "armR", 28.7, 0); pose(milo, "head", 28.7, 0); pose(milo, "armR", 29.6, 0)
 mL.energy = 5; mL.keyframe_insert("energy", frame=F(28.7))
 flag_up(yb, 30.45, 0.12)
 pose(milo, "armR", 30.5, 0); pose(milo, "armR", 30.8, -150, 0, 0)  # slow wave
-appear(milo, 31.0, OFF, 0, prev=(9.3, -8.3, 0))
+appear(milo, 31.0, OFF, 0, prev=(10.1, -8.3, 0))
 flag_down(mD, 30.95, 0.01); door(mD, 30.95, False, 0.01)
 # window frame for G (in front of camera inside your house)
 WF = []
 wm = mat("wframe", (0.03, 0.025, 0.02))
 WF.append(box("wf_top", (6, -10.7, 3.6), (4, 0.1, 0.25), wm)); WF.append(box("wf_bot", (6, -10.7, 1.15), (4, 0.1, 0.25), wm))
 WF.append(box("wf_l", (4.4, -10.7, 2.4), (0.25, 0.1, 2.6), wm)); WF.append(box("wf_r", (7.6, -10.7, 2.4), (0.25, 0.1, 2.6), wm))
-WF.append(box("wf_mv", (6, -10.7, 2.4), (0.12, 0.1, 2.6), wm)); WF.append(box("wf_mh", (6, -10.7, 2.4), (3.4, 0.1, 0.12), wm))
+
 WF.append(box("wf_wall", (6, -10.72, 2.4), (14, 0.08, 6), mat("inwall", (0.05, 0.045, 0.05))))
 WF.append(box("cur_l", (4.1, -10.8, 2.5), (1.0, 0.1, 3.4), mat("curtain", (0.25, 0.05, 0.06))))
 WF.append(box("cur_r", (8.1, -10.8, 2.5), (0.9, 0.1, 3.4), mat("curtain", (0.25, 0.05, 0.06))))
 # cut window hole: wall is a solid plane; replace with 4 wall pieces
-bpy.data.objects.remove(WF.pop(6))
+bpy.data.objects.remove(WF.pop([o.name for o in WF].index("wf_wall")))
 for n, loc, sz in [("ww_t", (6, -10.72, 4.85), (14, 0.08, 2.3)), ("ww_b", (6, -10.72, 0.5), (14, 0.08, 1.2)),
                    ("ww_l", (0.7, -10.72, 2.4), (7.0, 0.08, 2.6)), ("ww_r", (11.3, -10.72, 2.4), (7.0, 0.08, 2.6))]:
     WF.append(box(n, loc, sz, mat("inwall", (0.05, 0.045, 0.05))))
@@ -396,12 +396,12 @@ SHOTS = {
     "C1": (6.45, 9.4, [(6.45, (-12.3, 1.4, 2.5), (-14.9, 2.8, 2.3)), (9.4, (-12.85, 1.65, 2.5), (-14.9, 2.8, 2.35))], 32),
     "C2": (9.4, 11.55, [(9.4, (-8, -2.5, 1.2), (-14.5, 2.5, 1.0)), (11.55, (-9, -1.8, 1.0), (-14.5, 2.5, 1.0))], 26),
     "D1": (11.55, 13.4, [(11.55, (1.8, 0.4, 2.4), (-2.9, 2.8, 1.7)), (13.4, (1.15, 0.72, 2.4), (-2.9, 2.8, 1.75))], 30),
-    "D2": (13.4, 16.15, [(13.4, (BX - 1.0, -2.4, 0.3), (BX - 0.3, 4.5, 0.75)), (16.15, (BX - 1.0, -1.9, 0.28), (BX - 0.5, 3.0, 0.6))], 24),
+    "D2": (13.4, 16.15, [(13.4, (BX - 1.0, -1.6, 0.32), (BX - 0.4, 4.5, 0.85)), (16.15, (BX - 1.0, -1.2, 0.3), (BX - 0.6, 3.0, 0.75))], 24),
     "E1": (16.15, 18.6, [(16.15, (13.8, 0.4, 2.6), (9.1, 2.8, 1.7)), (18.6, (13.15, 0.72, 2.5), (9.1, 2.8, 1.75))], 28),
     "E2": (18.6, 22.0, [(18.6, (13.2, -0.9, 2.2), (9.5, 2.8, 1.5)), (22.0, (12.8, -0.5, 2.2), (9.5, 2.8, 1.5))], 30),
     "F1": (22.0, 25.4, [(22.0, (-34, -4.5, 3.0), (-30, 2, 1.6)), (25.4, (-21, -4.5, 3.0), (-18, 2, 1.6))], 24),
     "F2": (25.4, 28.7, [(25.4, (-15.2, -2.6, 2.3), (-15.2, 1.7, 2.3)), (28.7, (-15.2, -1.0, 2.4), (-15.2, 1.7, 2.45))], 32),
-    "G": (28.7, 31.0, [(28.7, (8.6, -12.9, 2.3), (8.7, -8.2, 1.7)), (31.0, (8.6, -12.3, 2.3), (8.7, -8.2, 1.7))], 30),
+    "G": (28.7, 31.0, [(28.7, (8.9, -14.3, 2.4), (9.2, -8.2, 1.8)), (31.0, (8.9, -13.6, 2.4), (9.2, -8.2, 1.8))], 24),
     "H": (31.0, 31.6, [(31.0, (-30, -5.5, 2.2), (-8, 4, 2.6)), (31.6, (-29.5, -5.3, 2.2), (-8, 4, 2.6))], 24),
 }
 
