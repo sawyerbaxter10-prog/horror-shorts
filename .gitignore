@@ -5,3 +5,8 @@ ep/*.wav
 ep/*.log
 ep/fonts/
 __pycache__/
+ep2/fr*/
+ep2/test/
+ep2/*.mp4
+ep2/*.wav
+ep2/*.log

@@ -1,0 +1,68 @@
+[
+ {
+  "text": "In this town, if footprints in the snow lead to your door, and none lead away, you never open it.",
+  "tag": "rule",
+  "start": 0.3,
+  "end": 5.0558749999999995
+ },
+ {
+  "text": "Mr. Hale opened his. Nobody there.",
+  "tag": "ex1",
+  "start": 5.505875,
+  "end": 7.873
+ },
+ {
+  "text": "Just wet footprints. Heading down his hallway.",
+  "tag": "ex1b",
+  "start": 8.073,
+  "end": 10.569541666666668
+ },
+ {
+  "text": "Mrs. Ortega shoveled hers away.",
+  "tag": "ex2",
+  "start": 11.069541666666668,
+  "end": 13.288791666666668
+ },
+ {
+  "text": "By morning, they were back. On her roof.",
+  "tag": "ex2b",
+  "start": 13.488791666666668,
+  "end": 15.488375000000001
+ },
+ {
+  "text": "Old Pete followed his backwards.",
+  "tag": "ex3",
+  "start": 15.988375000000001,
+  "end": 17.920583333333333
+ },
+ {
+  "text": "They started under his own bedroom window.",
+  "tag": "ex3b",
+  "start": 18.120583333333336,
+  "end": 20.273833333333336
+ },
+ {
+  "text": "But Milo? Milo opens every door in town.",
+  "tag": "milo",
+  "start": 20.823833333333337,
+  "end": 23.580625
+ },
+ {
+  "text": "Because every set of footprints is his.",
+  "tag": "milo2",
+  "start": 23.830625,
+  "end": 26.033458333333336
+ },
+ {
+  "text": "Relax. Your door is still locked.",
+  "tag": "final",
+  "start": 27.183458333333334,
+  "end": 29.114541666666668
+ },
+ {
+  "text": "He used the window.",
+  "tag": "final2",
+  "start": 29.464541666666666,
+  "end": 30.620708333333333
+ }
+]
