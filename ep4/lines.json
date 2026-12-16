@@ -1,0 +1,68 @@
+[
+ {
+  "text": "In this town, if carolers sing at your door after midnight, you don't open it.",
+  "tag": "rule",
+  "start": 0.3,
+  "end": 4.21225
+ },
+ {
+  "text": "Mr. Hale opened it anyway. They stopped singing.",
+  "tag": "ex1",
+  "start": 4.662249999999999,
+  "end": 7.207791666666666
+ },
+ {
+  "text": "The next night, there was one more caroler.",
+  "tag": "ex1b",
+  "start": 7.407791666666666,
+  "end": 9.482625
+ },
+ {
+  "text": "Mrs. Ortiz turned off every light.",
+  "tag": "ex2",
+  "start": 9.982625,
+  "end": 12.152833333333334
+ },
+ {
+  "text": "They kept singing. From inside her chimney.",
+  "tag": "ex2b",
+  "start": 12.352833333333335,
+  "end": 14.611166666666668
+ },
+ {
+  "text": "Old Ray peeked through the blinds.",
+  "tag": "ex3",
+  "start": 15.111166666666668,
+  "end": 17.065166666666666
+ },
+ {
+  "text": "None of them had mouths. The singing didn't stop.",
+  "tag": "ex3b",
+  "start": 17.26516666666667,
+  "end": 19.90875
+ },
+ {
+  "text": "But Milo? Milo opens the door every single time.",
+  "tag": "milo",
+  "start": 20.458750000000002,
+  "end": 23.583250000000003
+ },
+ {
+  "text": "Because Milo is the one who taught them the song.",
+  "tag": "milo2",
+  "start": 23.833250000000003,
+  "end": 26.28975
+ },
+ {
+  "text": "Listen. They're on your street now.",
+  "tag": "final",
+  "start": 27.439750000000004,
+  "end": 29.304250000000003
+ },
+ {
+  "text": "And tonight, the song has your name in it.",
+  "tag": "final2",
+  "start": 29.654250000000005,
+  "end": 31.647750000000006
+ }
+]
