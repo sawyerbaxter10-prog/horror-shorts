@@ -10,3 +10,9 @@ ep2/test/
 ep2/*.mp4
 ep2/*.wav
 ep2/*.log
+ep3/fr*/
+ep3/test/
+ep3/*.mp4
+ep3/*.wav
+ep3/*.log
+__pycache__/

@@ -1,0 +1,68 @@
+[
+ {
+  "text": "In this town, if your car is running in the driveway, and you never started it, you don't get in.",
+  "tag": "rule",
+  "start": 0.3,
+  "end": 4.912416666666666
+ },
+ {
+  "text": "Mr. Dale got in anyway. The doors locked themselves.",
+  "tag": "ex1",
+  "start": 5.362416666666666,
+  "end": 8.45425
+ },
+ {
+  "text": "Then the radio started saying his name.",
+  "tag": "ex1b",
+  "start": 8.654250000000001,
+  "end": 10.903250000000002
+ },
+ {
+  "text": "Mrs. Kim pulled the keys out. It kept running.",
+  "tag": "ex2",
+  "start": 11.403250000000002,
+  "end": 14.042958333333335
+ },
+ {
+  "text": "Headlights aimed right at her bedroom.",
+  "tag": "ex2b",
+  "start": 14.242958333333336,
+  "end": 16.380625000000002
+ },
+ {
+  "text": "Old Gus looked through the windshield.",
+  "tag": "ex3",
+  "start": 16.880625000000002,
+  "end": 18.856833333333334
+ },
+ {
+  "text": "Somebody was in the driver's seat. Wearing his coat.",
+  "tag": "ex3b",
+  "start": 19.056833333333334,
+  "end": 21.71975
+ },
+ {
+  "text": "But Milo? Milo gets in every single time.",
+  "tag": "milo",
+  "start": 22.26975,
+  "end": 25.061374999999998
+ },
+ {
+  "text": "Because Milo is the one who starts them.",
+  "tag": "milo2",
+  "start": 25.311374999999998,
+  "end": 27.50933333333333
+ },
+ {
+  "text": "Hear that? That's your engine.",
+  "tag": "final",
+  "start": 28.659333333333333,
+  "end": 30.255375
+ },
+ {
+  "text": "He saved you the front seat.",
+  "tag": "final2",
+  "start": 30.605375,
+  "end": 32.349083333333326
+ }
+]
