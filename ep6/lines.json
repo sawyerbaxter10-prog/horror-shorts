@@ -1,0 +1,68 @@
+[
+ {
+  "text": "In this town, never lie in a snow angel you didn't make.",
+  "tag": "rule",
+  "start": 0.25,
+  "end": 3.3484166666666666
+ },
+ {
+  "text": "Hank lay down in one. As a joke.",
+  "tag": "ex1",
+  "start": 3.6984166666666667,
+  "end": 5.791791666666667
+ },
+ {
+  "text": "By morning, there were two angels. And no Hank.",
+  "tag": "ex1b",
+  "start": 5.991791666666667,
+  "end": 8.381875
+ },
+ {
+  "text": "Ruth swept hers away.",
+  "tag": "ex2",
+  "start": 8.831875,
+  "end": 10.334458333333334
+ },
+ {
+  "text": "It came back. Right at her front door.",
+  "tag": "ex2b",
+  "start": 10.534458333333333,
+  "end": 12.601208333333332
+ },
+ {
+  "text": "The Parkers never touched theirs.",
+  "tag": "ex3",
+  "start": 13.051208333333333,
+  "end": 14.92075
+ },
+ {
+  "text": "So something else lay down in it. And waved.",
+  "tag": "ex3b",
+  "start": 15.17075,
+  "end": 17.647708333333334
+ },
+ {
+  "text": "But Milo? Milo lies down in every single one.",
+  "tag": "milo",
+  "start": 18.19770833333333,
+  "end": 21.12983333333333
+ },
+ {
+  "text": "Because Milo is the one who makes them.",
+  "tag": "milo2",
+  "start": 21.37983333333333,
+  "end": 23.47683333333333
+ },
+ {
+  "text": "There's one in your yard tonight.",
+  "tag": "final",
+  "start": 24.57683333333333,
+  "end": 26.305416666666662
+ },
+ {
+  "text": "It's exactly your size.",
+  "tag": "final2",
+  "start": 27.205416666666665,
+  "end": 28.786666666666665
+ }
+]
