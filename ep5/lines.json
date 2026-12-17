@@ -1,0 +1,68 @@
+[
+ {
+  "text": "In this town, if your Christmas lights spell a word, never read it.",
+  "tag": "rule",
+  "start": 0.25,
+  "end": 3.5465833333333334
+ },
+ {
+  "text": "Mr. Dale's lights spelled hello. He read it out loud.",
+  "tag": "ex1",
+  "start": 3.8965833333333335,
+  "end": 6.949625
+ },
+ {
+  "text": "By morning, they spelled thanks. Dale was gone.",
+  "tag": "ex1b",
+  "start": 7.149625,
+  "end": 9.694041666666667
+ },
+ {
+  "text": "Mrs. Kim's lights spelled look up.",
+  "tag": "ex2",
+  "start": 10.144041666666666,
+  "end": 12.214291666666666
+ },
+ {
+  "text": "She did.",
+  "tag": "ex2b",
+  "start": 12.464291666666666,
+  "end": 13.116333333333333
+ },
+ {
+  "text": "Old Gus unplugged his.",
+  "tag": "ex3",
+  "start": 13.666333333333332,
+  "end": 15.521708333333333
+ },
+ {
+  "text": "They spelled his name anyway.",
+  "tag": "ex3b",
+  "start": 15.821708333333332,
+  "end": 17.54420833333333
+ },
+ {
+  "text": "But Milo? Milo reads every word. Out loud.",
+  "tag": "milo",
+  "start": 18.09420833333333,
+  "end": 20.83670833333333
+ },
+ {
+  "text": "And every night, the lights spell back: sorry, Milo.",
+  "tag": "milo2",
+  "start": 21.08670833333333,
+  "end": 23.88358333333333
+ },
+ {
+  "text": "Your lights just spelled something.",
+  "tag": "final",
+  "start": 24.983583333333332,
+  "end": 26.829833333333333
+ },
+ {
+  "text": "And you already read it.",
+  "tag": "final2",
+  "start": 27.729833333333332,
+  "end": 29.02733333333333
+ }
+]

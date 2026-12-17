@@ -26,3 +26,8 @@ ep4/base.py
 ep4/tail.py
 banner/*.png
 banner/*.jpg
+ep5/fr*/
+ep5/test/
+ep5/*.mp4
+ep5/*.wav
+ep5/*.log
