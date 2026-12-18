@@ -1,0 +1,68 @@
+[
+ {
+  "text": "In this town, never look at the driver of the midnight snowplow.",
+  "tag": "rule",
+  "start": 0.25,
+  "end": 3.5765
+ },
+ {
+  "text": "Dale peeked through his blinds.",
+  "tag": "ex1",
+  "start": 3.9265,
+  "end": 5.738708333333333
+ },
+ {
+  "text": "By morning, Dale was driving the plow.",
+  "tag": "ex1b",
+  "start": 5.9387083333333335,
+  "end": 8.151833333333332
+ },
+ {
+  "text": "Ruth just glanced. For one second.",
+  "tag": "ex2",
+  "start": 8.601833333333333,
+  "end": 10.772541666666667
+ },
+ {
+  "text": "Now there are two in the cab.",
+  "tag": "ex2b",
+  "start": 10.972541666666666,
+  "end": 12.664375
+ },
+ {
+  "text": "The Parkers never looked.",
+  "tag": "ex3",
+  "start": 13.114374999999999,
+  "end": 14.487291666666666
+ },
+ {
+  "text": "So the driver got out. And stood right behind them.",
+  "tag": "ex3b",
+  "start": 14.737291666666666,
+  "end": 17.57208333333333
+ },
+ {
+  "text": "But Milo? Milo stares at the driver every single night.",
+  "tag": "milo",
+  "start": 18.122083333333332,
+  "end": 21.374416666666665
+ },
+ {
+  "text": "And every night, the driver looks away first.",
+  "tag": "milo2",
+  "start": 21.624416666666665,
+  "end": 24.012291666666666
+ },
+ {
+  "text": "You already looked at him.",
+  "tag": "final",
+  "start": 25.112291666666664,
+  "end": 26.437624999999997
+ },
+ {
+  "text": "In the first second of this video.",
+  "tag": "final2",
+  "start": 27.337624999999996,
+  "end": 29.18195833333333
+ }
+]
