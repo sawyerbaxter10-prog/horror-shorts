@@ -41,3 +41,8 @@ ep7/test/
 ep7/*.mp4
 ep7/*.wav
 ep7/*.log
+ep8/fr*/
+ep8/test/
+ep8/*.mp4
+ep8/*.wav
+ep8/*.log

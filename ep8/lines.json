@@ -1,0 +1,68 @@
+[
+ {
+  "text": "In this town, if the frozen pond knocks, never knock back.",
+  "tag": "rule",
+  "start": 0.25,
+  "end": 3.5262083333333334
+ },
+ {
+  "text": "Gus knocked back once. As a joke.",
+  "tag": "ex1",
+  "start": 3.8762083333333335,
+  "end": 6.078458333333334
+ },
+ {
+  "text": "Now Gus knocks from underneath.",
+  "tag": "ex1b",
+  "start": 6.278458333333333,
+  "end": 8.150375
+ },
+ {
+  "text": "Ruth knocked back twice.",
+  "tag": "ex2",
+  "start": 8.600375,
+  "end": 10.280916666666666
+ },
+ {
+  "text": "The whole pond knocked back.",
+  "tag": "ex2b",
+  "start": 10.480916666666666,
+  "end": 12.060708333333332
+ },
+ {
+  "text": "The Hendersons never knocked at all.",
+  "tag": "ex3",
+  "start": 12.510708333333332,
+  "end": 14.625833333333333
+ },
+ {
+  "text": "So it followed them home. And knocked on their door.",
+  "tag": "ex3b",
+  "start": 14.875833333333333,
+  "end": 17.384166666666665
+ },
+ {
+  "text": "But Milo? Milo knocks on the ice every single night.",
+  "tag": "milo",
+  "start": 17.934166666666666,
+  "end": 21.06125
+ },
+ {
+  "text": "Three knocks. That's how he lets them out.",
+  "tag": "milo2",
+  "start": 21.96125,
+  "end": 23.926583333333333
+ },
+ {
+  "text": "And tonight, they found your door.",
+  "tag": "final",
+  "start": 24.326583333333332,
+  "end": 26.06983333333333
+ },
+ {
+  "text": "Don't knock back.",
+  "tag": "final2",
+  "start": 28.26983333333333,
+  "end": 29.302541666666663
+ }
+]
