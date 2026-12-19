@@ -1,0 +1,68 @@
+[
+ {
+  "text": "In this town, if a snow globe shows your house, never shake it.",
+  "tag": "rule",
+  "start": 0.25,
+  "end": 3.4969166666666665
+ },
+ {
+  "text": "Ted shook his once. Just to see.",
+  "tag": "ex1",
+  "start": 3.8469166666666665,
+  "end": 5.834041666666667
+ },
+ {
+  "text": "Now Ted lives inside it.",
+  "tag": "ex1b",
+  "start": 6.034041666666667,
+  "end": 7.742875000000001
+ },
+ {
+  "text": "Rachel shook hers hard.",
+  "tag": "ex2",
+  "start": 8.192875,
+  "end": 9.743625000000002
+ },
+ {
+  "text": "Her house hasn't stopped shaking since.",
+  "tag": "ex2b",
+  "start": 9.943625,
+  "end": 12.04175
+ },
+ {
+  "text": "The Parkers never touched theirs.",
+  "tag": "ex3",
+  "start": 12.491750000000001,
+  "end": 14.361291666666668
+ },
+ {
+  "text": "So it shook itself. Now there are three new people inside.",
+  "tag": "ex3b",
+  "start": 14.611291666666668,
+  "end": 17.967583333333334
+ },
+ {
+  "text": "But Milo? Milo shakes every snow globe in town.",
+  "tag": "milo",
+  "start": 18.517583333333334,
+  "end": 21.591291666666667
+ },
+ {
+  "text": "He keeps them all on one long shelf.",
+  "tag": "milo2",
+  "start": 22.49129166666667,
+  "end": 24.469
+ },
+ {
+  "text": "And tonight, he got a new one.",
+  "tag": "final",
+  "start": 24.869000000000003,
+  "end": 26.537250000000004
+ },
+ {
+  "text": "Hold still.",
+  "tag": "final2",
+  "start": 28.737250000000003,
+  "end": 29.602000000000004
+ }
+]
