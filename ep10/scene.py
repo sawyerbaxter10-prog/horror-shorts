@@ -161,7 +161,7 @@ def tree(name, x, y, s=1.0):
     box(name + "_s2", (x, y, 5.45 * s), (1.7 * s, 1.7 * s, 0.14 * s), C["snow"])
 
 
-sunl = bpy.data.lights.new("sun", "SUN"); sunl.energy = 6.5; sunl.color = (1, 0.95, 0.85); sunl.angle = math.radians(1.5)
+sunl = bpy.data.lights.new("sun", "SUN"); sunl.energy = 6.5; sunl.color = (1, 0.95, 0.85); sunl.angle = math.radians(3.0)
 SUN_D = Vector((0.62, 0.42, -0.66)).normalized()
 sun = bpy.data.objects.new("sun", sunl); S.collection.objects.link(sun)
 sun.rotation_euler = SUN_D.to_track_quat("-Z", "Y").to_euler()
@@ -278,6 +278,43 @@ def face_dir(px, py, tx, ty):
     """rz so a character (face = local -y) looks from p toward t"""
     return math.atan2(-(tx - px), ty - py) + math.pi
 
+def walk(p, t0, t1, a, b, rz, step=0.33):
+    """bouncy walk: root bob + slight roll, eased limb swings"""
+    f0, f1 = F(t0), F(t1); r = p["root"]
+    for f in range(f0, f1 + 1):
+        u = (f - f0) / max(1, f1 - f0); t = (f - 1) / FPS; ph = (t - t0) / step * math.pi
+        r.location = (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + 0.1 * abs(math.sin(ph)))
+        r.rotation_euler = (0, 0.05 * math.sin(ph), rz)
+        r.keyframe_insert("location", frame=f); r.keyframe_insert("rotation_euler", frame=f)
+    t = t0; s_ = 1
+    while t <= t1 + 1e-6:
+        for k, sg in (("legL", 1), ("legR", -1), ("armL", -1), ("armR", 1)):
+            key(p[k], "rotation_euler", F(t), (math.radians(32 * s_ * sg), 0, 0))
+        t += step; s_ = -s_
+    for k in ("legL", "legR", "armL", "armR"):
+        key(p[k], "rotation_euler", F(t1), (0, 0, 0))
+
+def idle(p, t0, t1, rz, amp=1.6, per=0.55, ph=0.0):
+    """breathing sway on the root (keeps location keys)"""
+    r = p["root"]; t = t0; i = 0
+    while t <= t1:
+        r.rotation_euler = (math.radians(amp * math.sin(i * math.pi / 2 + ph) * 0.5), math.radians(amp * math.cos(i * math.pi / 2 + ph)), rz)
+        r.keyframe_insert("rotation_euler", frame=F(t)); t += per; i += 1
+
+BLINKERS = []
+def blinks(n, t0=0.0, t1=None, seed=0):
+    objs = [o for o in bpy.data.objects if o.name.startswith(n + "_eye")]
+    rnd = random.Random(seed); t = t0 + rnd.uniform(0.3, 1.5); t1 = DUR if t1 is None else t1
+    while t < t1:
+        f = F(t)
+        for o in objs:
+            for ff, sc in ((f - 1, 1.0), (f, 0.12), (f + 2, 0.12), (f + 3, 1.0)):
+                o.scale = (1, 1, sc); o.keyframe_insert("scale", frame=ff)
+        t += rnd.uniform(1.8, 3.4)
+
+def set_expr(p, t, expr):
+    for e, objs in p["faces"].items(): vis(objs, t, e == expr)
+
 def walk_to(p, t0, t1, a, b, step=0.33):
     rz = face_dir(a[0], a[1], b[0], b[1]); walk(p, t0, t1, a, b, rz, step)
 
@@ -296,21 +333,17 @@ WHITE = mat("white", (1, 1, 1), emit=3.0)
 def face2(p, n, expr="neutral", eye=None):
     em = eye or C["black"]; h = p["head"]
     for sx in (-0.15, 0.15):
-        box(f"{n}_eye{sx}", (sx, -0.335, 0.43), (0.11, 0.03, 0.14), em, h)
-        box(f"{n}_eyew{sx}", (sx + 0.025, -0.35, 0.46), (0.035, 0.01, 0.04), WHITE, h)
-    if expr == "smile":
-        box(f"{n}_m", (0, -0.335, 0.22), (0.26, 0.03, 0.05), C["black"], h)
-        for sx in (-0.14, 0.14): box(f"{n}_mc{sx}", (sx, -0.335, 0.255), (0.05, 0.03, 0.06), C["black"], h)
-    elif expr == "worried":
-        box(f"{n}_m", (0, -0.335, 0.2), (0.16, 0.03, 0.04), C["black"], h)
-        for sx, r in ((-0.15, -0.35), (0.15, 0.35)):
-            box(f"{n}_br{sx}", (sx, -0.335, 0.56), (0.16, 0.03, 0.035), C["black"], h, rot=(0, r, 0))
-    elif expr == "O":
-        box(f"{n}_m", (0, -0.335, 0.2), (0.12, 0.03, 0.13), C["black"], h)
-        for sx, r in ((-0.15, -0.3), (0.15, 0.3)):
-            box(f"{n}_br{sx}", (sx, -0.335, 0.58), (0.16, 0.03, 0.035), C["black"], h, rot=(0, r, 0))
-    else:
-        box(f"{n}_m", (0, -0.335, 0.22), (0.2, 0.03, 0.04), C["black"], h)
+        box(f"{n}_eye{sx}", (sx, -0.335, 0.43), (0.12, 0.03, 0.15), em, h)
+        box(f"{n}_eyew{sx}", (sx + 0.025, -0.352, 0.47), (0.04, 0.01, 0.045), WHITE, h)
+    B = C["black"]; fs = {}
+    fs["smile"] = [box(f"{n}_ms", (0, -0.335, 0.22), (0.26, 0.03, 0.05), B, h)] + \
+        [box(f"{n}_mc{sx}", (sx, -0.335, 0.255), (0.05, 0.03, 0.06), B, h) for sx in (-0.14, 0.14)]
+    fs["worried"] = [box(f"{n}_mw", (0, -0.335, 0.2), (0.16, 0.03, 0.04), B, h)] + \
+        [box(f"{n}_bw{sx}", (sx, -0.335, 0.58), (0.17, 0.03, 0.04), B, h, rot=(0, r, 0)) for sx, r in ((-0.15, -0.35), (0.15, 0.35))]
+    fs["O"] = [box(f"{n}_mo", (0, -0.335, 0.2), (0.13, 0.03, 0.14), B, h)] + \
+        [box(f"{n}_bo{sx}", (sx, -0.335, 0.6), (0.17, 0.03, 0.04), B, h, rot=(0, r, 0)) for sx, r in ((-0.15, -0.3), (0.15, 0.3))]
+    fs["neutral"] = [box(f"{n}_mn", (0, -0.335, 0.22), (0.2, 0.03, 0.04), B, h)]
+    p["faces"] = fs; set_expr(p, 0, expr)
 
 def person(name, shirt, pants, hairm, expr="neutral", bun=False, cast=True):
     p = char(name, shirt, pants); face2(p, name, expr); hair(p, name, hairm, bun)
@@ -355,7 +388,7 @@ def flat_walk(p, t0, t1, a, b, step=0.3, rise=None):
         for k, sg in (("legL", 1), ("legR", -1), ("armL", -1), ("armR", 1)):
             key(p[k], "rotation_euler", F(t), (0, math.radians(18 * s * sg), 0))
         t += step; s = -s
-    for k in ("legL", "legR", "armL", "armR"): key(p[k], "rotation_euler", F(t1 + 0.15), (0, 0, 0))
+    for k in ("legL", "legR", "armL", "armR"): key(p[k], "rotation_euler", F(t1), (0, 0, 0))
 
 def flat_rise(p, t0, t1, loc, sz0=None, sz1=1.0, sy1=1.0, rz=None, sx0=1.0, sx1=1.0):
     """shadow peels up off the ground into a standing figure"""
@@ -444,6 +477,8 @@ milo = make_milo("milo")
 EXTRA_C = [((0.9, 0.2, 0.5), (0.2, 0.2, 0.3), DARKH), ((0.2, 0.7, 0.9), (0.3, 0.2, 0.1), BROWN), ((0.95, 0.85, 0.2), (0.1, 0.1, 0.2), mat("blond", (0.85, 0.65, 0.2))),
            ((0.45, 0.8, 0.25), (0.2, 0.2, 0.25), mat("redh", (0.6, 0.15, 0.05)))]
 extras = [person(f"ex{i}", mat(f"exS{i}", s), mat(f"exP{i}", pnt), h, ["smile", "neutral", "O", "smile"][i], bun=i % 2 == 0) for i, (s, pnt, h) in enumerate(EXTRA_C)]
+crowd = [person(f"cr{i}", mat(f"crS{i}", c), mat(f"crP{i}", (0.15, 0.15, 0.2)), [DARKH, BROWN, GRAY][i % 3], ["smile", "neutral", "O"][i % 3], bun=i % 2 == 1)
+         for i, c in enumerate([(0.95, 0.5, 0.1), (0.2, 0.6, 0.95), (0.9, 0.2, 0.3), (0.5, 0.85, 0.3), (0.7, 0.3, 0.9), (0.95, 0.9, 0.3)])]
 frozen = [person(f"fz{i}", mat(f"exS{i}", s), mat(f"exP{i}", pnt), h, "O", bun=i % 2 == 0, cast=False) for i, (s, pnt, h) in enumerate(EXTRA_C)]
 # townsperson whose shadow peels up (E3a)
 tp = person("tp", mat("tpS", (0.95, 0.3, 0.2)), JEANS, BROWN, "O", cast=False)
@@ -451,7 +486,7 @@ tp_free = flat("tpF")
 # the parade: 7 standing shadow people
 parade = [shadow_man(f"sm{i}", hairm=(i % 2 == 0)) for i in range(7)]
 
-for p in [dale, dale_free, dale_ink, ortiz, ortiz_free, me, me_free, me_ink, milo, tp, tp_free] + bros + bro_free + extras + parade + frozen:
+for p in [dale, dale_free, dale_ink, ortiz, ortiz_free, me, me_free, me_ink, milo, tp, tp_free] + bros + bro_free + extras + parade + frozen + crowd:
     put(p, 0, OFF, (0, 0, 0))
 
 # ===== A1 0-1.6 HOOK: Milo close in bright sun, a crowd of black shadow people behind him =====
@@ -584,6 +619,10 @@ EXP = [(-3.2, -1.2), (2.8, -0.8), (-1.8, 1.8), (3.6, 2.0)]
 for p, (dx, dy) in zip(extras, EXP):
     stand(p, 28.35, (EX + dx, -2.5 + dy, 0), face_dir(EX + dx, -2.5 + dy, EX, -2.5))
 fill(28.35, 31.9, (EX + 1.0, -7.0, 3.0), 160)
+CRP = [(-6.5, 4.6), (-4.8, 5.4), (5.6, 4.2), (7.2, 5.0), (-8.6, 3.0), (8.8, 2.4)]
+for i, (p, (dx, dy)) in enumerate(zip(crowd, CRP)):
+    rz_ = face_dir(EX + dx, -2.5 + dy, EX, -2.5); stand(p, 28.35, (EX + dx, -2.5 + dy, 0), rz_); idle(p, 28.4, 31.9, rz_, 1.2, 0.6, i)
+    put(p, 31.9, OFF, (0, 0, 0))
 
 # ===== E2 31.9-34.05 he walked down Main Street =====
 walk(milo, 31.9, 34.05, (EX + 34, -2.5, 0), (EX + 37.5, -2.5, 0), face_dir(0, 0, 1, 0), step=0.36)
@@ -645,23 +684,58 @@ arms(me_ink, 43.0, 0); pose(me_ink, "armR", 43.0, -150, 0, 0); pose(me_ink, "arm
 fill(41.75, DUR + 1, (FX + 1.2, -6.5, 2.6), 180)
 
 for s_, p_ in ((dale_sh, dale), (ortiz_sh, ortiz), (me_sh, me)): fix_attached(s_, p_)
+# faces that react
+set_expr(dale, 2.3, "worried")
+set_expr(ortiz, 18.45, "O")
+set_expr(tp, 0, "neutral"); set_expr(tp, 34.75, "O")
+set_expr(me, 0, "neutral"); set_expr(me, 37.85, "worried")
+for i, p in enumerate(extras): set_expr(p, 28.35, ["smile", "neutral", "smile", "neutral"][i])
+# breathing sway
+idle(milo, 0.05, 1.6, 0, 2.0)
+for i, (p, (dx, dy)) in enumerate(zip(parade, PAR_A)): idle(p, 0.05, 1.6, face_dir(AX + dx, dy, AX + 0.6, -9), 1.5, 0.5, i)
+idle(ortiz, 13.5, 15.3, 0, 1.4)
+idle(tp, 34.1, 35.6, face_dir(TPX, 2.4, TPX - 2, -2), 1.4)
+for i, p in enumerate(frozen): idle(p, 35.65, 37.4, face_dir(0, 0, 0.3, -1), 1.2, 0.6, i)
+for i, (p, (dx, dy)) in enumerate(zip(extras, EXP)): idle(p, 28.4, 31.9, face_dir(EX + dx, -2.5 + dy, EX, -2.5), 1.3, 0.6, i)
+idle(milo, 28.4, 31.9, 0, 1.0, 0.7)
+idle(me, 37.45, 38.85, face_dir(MX, 2.2, MX - 1, -3), 1.2)
+idle(me_ink, 42.45, DUR, 0, 1.6, 0.5)
+# blinks
+for i, n in enumerate(["dale", "ortiz", "me", "tp"] + [f"hb{k}" for k in range(3)] + [f"ex{k}" for k in range(4)] + [f"fz{k}" for k in range(4)] + [f"cr{k}" for k in range(6)]):
+    blinks(n, seed=i)
+blinks("milo", 0.9, DUR, seed=77)
+# the grin talks: "Hi. I'm the one that came back."
+gr = [o for o in bpy.data.objects if o.name.startswith("meI_grin") or o.name.startswith("meI_tooth")]
+for o in gr: o.scale = (1, 1, 1); o.keyframe_insert("scale", frame=F(41.7))
+t = 41.86; k = 0
+while t < 43.6:
+    for o in gr: o.scale = (1, 1, 1.9 if k % 2 == 0 else 0.8); o.keyframe_insert("scale", frame=F(t))
+    t += 0.13; k += 1
+for o in gr: o.scale = (1, 1, 1); o.keyframe_insert("scale", frame=F(43.75))
+# "11 YEARS" sign on the porch (reference-style fact prop)
+bpy.ops.object.text_add(location=(OX - 2.3, OY - 1.7, 1.7)); yt = bpy.context.active_object; yt.data.body = "11 YEARS"; yt.data.align_x = "CENTER"
+yt.data.size = 0.42; yt.data.extrude = 0.02; yt.rotation_euler = (math.radians(90), 0, math.radians(-20)); yt.data.materials.append(mat("yrs", (0.85, 0.05, 0.05)))
+box("yrs_b", (OX - 2.3 + 0.03, OY - 1.66, 1.8), (1.9, 0.05, 0.6), mat("yrsb", (0.95, 0.92, 0.8)), rot=(0, 0, math.radians(-20)))
+box("yrs_p", (OX - 2.3, OY - 1.6, 0.75), (0.1, 0.1, 1.5), C["wood"])
+vis([yt], 0, False); vis([yt], 15.3, True); vis([yt], 17.1, False)
+
 HZ = 2.0
 SHOTS = {
-    "A1": (0.0, 1.6, [(0, (AX + 0.4, -8.3, 1.2), (AX, -2.4, 2.45)), (1.6, (AX + 0.35, -7.4, 1.3), (AX, -2.4, 2.5))], 30),
-    "A2": (1.6, 3.5, [(1.6, (DX + 0.2, -4.6, 3.6), (DX - 0.4, 2.0, 0.6)), (3.5, (DX - 0.2, -4.0, 3.4), (DX - 0.6, 2.0, 0.7))], 28),
+    "A1": (0.0, 1.6, [(0, (AX + 0.5, -9.6, 1.0), (AX, -2.4, 2.4)), (1.6, (AX + 0.3, -7.0, 1.35), (AX, -2.4, 2.5))], 30),
+    "A2": (1.6, 3.5, [(1.6, (DX + 9.0, -17.0, 16.0), (DX - 0.2, 2.0, 0.0)), (3.5, (DX + 0.3, -4.4, 3.4), (DX - 0.6, 2.0, 0.7))], 28),
     "B1": (3.5, 5.35, [(3.5, (BX + 3.6, -7.6, 2.6), (BX + 3.6, -0.8, 1.0)), (5.35, (BX - 0.4, -7.2, 2.5), (BX - 0.4, -0.8, 1.0))], 22),
     "B2": (5.35, 7.3, [(5.35, (CW + 3.8, -7.5, 2.2), (CW, 3.0, 1.7)), (7.3, (CW + 3.0, -6.4, 2.1), (CW, 3.0, 1.7))], 24),
-    "B3": (7.3, 9.4, [(7.3, (CW + 0.6, -4.8, 1.3), (CW + 0.1, 4.0, 1.9)), (9.4, (CW + 0.4, -3.6, 1.35), (CW + 0.1, 3.0, 1.95))], 28),
+    "B3": (7.3, 9.4, [(7.3, (CW + 0.7, -5.2, 0.55), (CW + 0.1, 4.0, 2.3)), (9.4, (CW + 0.4, -3.4, 0.6), (CW + 0.1, 3.0, 2.4))], 26),
     "B4a": (9.4, 11.3, [(9.4, (DWX + 2.8, -4.6, 2.4), (DWX - 0.6, 2.6, 1.7)), (11.3, (DWX + 2.3, -3.8, 2.3), (DWX - 0.6, 2.6, 1.7))], 26),
     "B4b": (11.3, 13.45, [(11.3, (DWX - 3.2, -2.0, 2.4), (DWX - 0.1, 2.6, 2.3)), (13.45, (DWX - 2.8, -1.4, 2.4), (DWX - 0.1, 2.6, 2.35))], 30),
     "C1": (13.45, 15.3, [(13.45, (OX - 1.8, -5.0, 2.8), (OX + 0.6, 3.0, 1.2)), (15.3, (OX - 2.2, -4.4, 2.7), (OX + 0.2, 3.0, 1.2))], 24),
     "C2": (15.3, 17.1, [(15.3, (OX + 0.8, -1.8, 1.9), (OX - 2.0, OY, 1.6)), (17.1, (OX + 0.5, -1.2, 1.85), (OX - 2.0, OY, 1.6))], 30),
     "C3": (17.1, 19.6, [(17.1, (OX + 3.2, -6.8, 1.6), (OX - 0.8, OY - 0.5, 2.4)), (19.6, (OX + 3.0, -5.8, 1.5), (OX - 0.6, OY - 0.5, 2.9))], 22),
-    "D1": (19.6, 22.35, [(19.6, (HX - 3.4, -10.4, 3.6), (HX - 3.4, -2.2, 1.0)), (22.35, (HX + 3.6, -10.4, 3.6), (HX + 3.6, -2.2, 1.0))], 18),
+    "D1": (19.6, 22.35, [(19.6, (HX - 3.4, -10.4, 2.4), (HX - 3.4, -2.2, 1.6)), (22.35, (HX + 3.6, -10.4, 2.4), (HX + 3.6, -2.2, 1.6))], 18),
     "D2a": (22.35, 24.15, [(22.35, (YX - 1.6, -6.5, 3.4), (YX - 1.6, 4.0, 0.8)), (24.15, (YX - 1.6, -5.4, 3.2), (YX - 1.6, 4.0, 0.8))], 26),
     "D2b": (24.15, 25.95, [(24.15, (YX + 2.6, -0.6, 1.4), (YX - 2.6, 3.3, 0.2)), (25.95, (YX + 2.2, -0.2, 1.3), (YX - 2.6, 3.3, 0.2))], 26),
     "D3": (25.95, 28.35, [(25.95, (YX - 1.5, -2.2, 9.0), (YX - 1.5, 2.2, 0)), (28.35, (YX - 1.5, -1.6, 8.0), (YX - 1.5, 2.2, 0))], 26),
-    "E1a": (28.35, 30.1, [(28.35, (EX + 0.5, -10.5, 2.4), (EX, -2.5, 1.8)), (30.1, (EX + 0.4, -9.0, 2.3), (EX, -2.5, 1.9))], 28),
+    "E1a": (28.35, 30.1, [(28.35, (EX + 0.8, -13.5, 3.2), (EX, -2.5, 1.6)), (30.1, (EX + 0.4, -8.6, 2.3), (EX, -2.5, 1.9))], 28),
     "E1b": (30.1, 31.9, [(30.1, (EX + 3.4, -6.0, 0.5), (EX, -2.5, 1.6)), (31.9, (EX + 2.8, -5.4, 0.45), (EX, -2.5, 1.8))], 24),
     "E2": (31.9, 34.05, [(31.9, (EX + 40.5, -4.6, 1.8), (EX + 35, -2.5, 1.8)), (34.05, (EX + 41.5, -4.4, 1.8), (EX + 38, -2.5, 1.9))], 30),
     "E3a": (34.05, 35.6, [(34.05, (TPX - 2.8, -3.0, 2.0), (TPX - 0.4, 1.8, 1.4)), (35.6, (TPX - 2.4, -2.4, 2.1), (TPX - 0.4, 1.8, 1.6))], 24),
@@ -670,12 +744,122 @@ SHOTS = {
     "F2": (38.85, 41.75, [(38.85, (MX + 1.8, -2.3, 3.3), (MX - 12, -2.6, 1.2)), (41.75, (MX - 1.5, -2.4, 3.2), (MX - 15, -2.6, 1.3))], 26),
     "F3": (41.75, DUR, [(41.75, (FX + 0.1, -7.2, 2.3), (FX, -2.4, 2.4)), (DUR, (FX + 0.1, -5.2, 2.4), (FX, -2.4, 2.45))], 30),
 }
+
+# ================= SET DRESSING (reference look: clouds, mountains, bunting, fences, cars, round trees) =================
+def mesh_from(name, V, Fc, mats, fmat=None):
+    me = bpy.data.meshes.new(name); me.from_pydata(V, [], Fc); me.update()
+    for m in mats: me.materials.append(m)
+    if fmat:
+        for i, pg in enumerate(me.polygons): pg.material_index = fmat[i]
+    o = bpy.data.objects.new(name, me); S.collection.objects.link(o); return o
+
+def cube_into(V, Fc, c, size):
+    sx, sy, sz = [s / 2 for s in size]; k = len(V)
+    for dx, dy, dz in ((-sx, -sy, -sz), (sx, -sy, -sz), (sx, sy, -sz), (-sx, sy, -sz), (-sx, -sy, sz), (sx, -sy, sz), (sx, sy, sz), (-sx, sy, sz)):
+        V.append((c[0] + dx, c[1] + dy, c[2] + dz))
+    Fc += [(k, k + 3, k + 2, k + 1), (k + 4, k + 5, k + 6, k + 7), (k, k + 1, k + 5, k + 4), (k + 1, k + 2, k + 6, k + 5), (k + 2, k + 3, k + 7, k + 6), (k + 3, k, k + 4, k + 7)]
+
+rd = random.Random(5)
+# puffy low-poly clouds
+CLOUD = mat("cloud", (1, 1, 1), emit=0.9, ecol=(1, 1, 1))
+for i in range(26):
+    cx, cy, cz = rd.uniform(-160, 200), rd.uniform(70, 170), rd.uniform(28, 60)
+    for j in range(rd.randint(3, 5)):
+        r = rd.uniform(3.5, 7.0)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=r, location=(cx + j * r * 0.9 - 6, cy + rd.uniform(-2, 2), cz + rd.uniform(-1, 1.5)))
+        o = bpy.context.active_object; o.scale.z = 0.7; o.data.materials.append(CLOUD); o.name = f"cloud{i}_{j}"; o.visible_shadow = False
+# also a few clouds behind the camera side (south) for reverse shots
+for i in range(10):
+    cx, cy, cz = rd.uniform(-160, 200), rd.uniform(-160, -80), rd.uniform(28, 55)
+    for j in range(3):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=5, location=(cx + j * 4.5, cy, cz))
+        o = bpy.context.active_object; o.scale.z = 0.7; o.data.materials.append(CLOUD); o.visible_shadow = False
+# low-poly mountains with snow caps on the horizon
+MTN = mat("mtn", (0.35, 0.55, 0.75), rough=0.9); MTNS = mat("mtns", (0.95, 0.97, 1.0), rough=0.9)
+for i in range(16):
+    x = -190 + i * 26 + rd.uniform(-6, 6); y = rd.uniform(200, 260); h = rd.uniform(45, 85); r = rd.uniform(35, 55)
+    bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=r, depth=h, location=(x, y, h / 2 - 2)); o = bpy.context.active_object; o.data.materials.append(MTN); o.visible_shadow = False
+    bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=r * 0.36, depth=h * 0.36, location=(x, y, h - h * 0.18 - 1.6)); o = bpy.context.active_object; o.data.materials.append(MTNS); o.visible_shadow = False
+# rounded snowy trees behind the houses
+LEAF = mat("leaf", (0.12, 0.45, 0.15), rough=0.8)
+for x in range(-140, 190, 9):
+    tx, ty = x + rd.uniform(-2, 2), rd.uniform(13, 18)
+    box(f"rt{x}_t", (tx, ty, 1.5), (0.6, 0.6, 3.0), C["trunk"])
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=2.4, location=(tx, ty, 4.6)); o = bpy.context.active_object; o.data.materials.append(LEAF)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1.7, location=(tx, ty, 5.6)); o = bpy.context.active_object; o.data.materials.append(C["snow"]); o.scale.z = 0.55
+# bunting across the street (one mesh, 5 colors)
+BUNT = [mat("b%d" % i, c) for i, c in enumerate([(0.95, 0.15, 0.15), (1.0, 0.8, 0.1), (0.15, 0.5, 0.95), (0.2, 0.8, 0.3), (0.9, 0.3, 0.8)])]
+V = []; Fc = []; fm = []; Vs = []; Fs = []
+SPANS = [(x, x + 18, y) for x in range(-126, 180, 18) for y in (1.6, -6.6)]
+for xa, xb, y in SPANS:
+    n = 26
+    sag = lambda u: 5.6 - 1.0 * math.sin(math.pi * u)
+    for i in range(n):
+        u0, u1 = i / n, (i + 0.8) / n
+        xa_, xb_ = xa + (xb - xa) * u0, xa + (xb - xa) * u1
+        za, zb = sag(u0), sag(u1); zm = (za + zb) / 2 - 0.6
+        k = len(V); V += [(xa_, y, za), (xb_, y, zb), ((xa_ + xb_) / 2, y, zm)]; Fc.append((k, k + 1, k + 2)); fm.append(i % 5)
+        cube_into(Vs, Fs, ((xa_ + xb_) / 2 + 0.1, y, (sag(u0) + sag(u1 + 0.2 / n)) / 2), ((xb - xa) / n, 0.03, 0.03))
+bo = mesh_from("bunting", V, Fc, BUNT, fm)
+sol = bo.modifiers.new("sol", "SOLIDIFY"); sol.thickness = 0.03
+mesh_from("bunting_str", Vs, Fs, [mat("str", (0.15, 0.15, 0.15))])
+# white picket fences in front yards (gap for the driveway and the front path)
+V = []; Fc = []
+for hx in NX:
+    xa, xb = hx + 0.8, hx + 8.0
+    x = xa
+    while x <= xb:
+        if not (hx + 1.05 < x < hx + 2.15): cube_into(V, Fc, (x, 0.9, 0.45), (0.14, 0.08, 0.9))
+        x += 0.38
+    for z in (0.3, 0.7):
+        cube_into(V, Fc, ((xa + hx + 1.05) / 2, 0.92, z), (hx + 1.05 - xa, 0.05, 0.08))
+        cube_into(V, Fc, ((hx + 2.15 + xb) / 2, 0.92, z), (xb - hx - 2.15, 0.05, 0.08))
+mesh_from("fences", V, Fc, [mat("fence", (0.97, 0.97, 0.95), rough=0.6)])
+# parked cars along the south curb
+CARC = [(0.9, 0.1, 0.1), (0.1, 0.4, 0.9), (1.0, 0.75, 0.1), (0.2, 0.75, 0.35), (0.95, 0.95, 0.95), (0.6, 0.2, 0.8)]
+GLS = mat("carglass", (0.2, 0.35, 0.5), rough=0.1)
+for i, x in enumerate([-110, -88, -66, -48, -12, 52, 66, 120, 140, 178]):
+    cm = mat(f"car{i}", CARC[i % 6], rough=0.3); y = -4.55
+    box(f"car{i}_b", (x, y, 0.65), (3.8, 1.8, 0.8), cm); box(f"car{i}_c", (x - 0.2, y, 1.35), (2.2, 1.7, 0.65), cm)
+    box(f"car{i}_w", (x - 0.2, y, 1.35), (2.25, 1.6, 0.5), GLS); box(f"car{i}_ws", (x + 0.92, y, 1.33), (0.05, 1.5, 0.48), GLS)
+    box(f"car{i}_r", (x - 0.2, y, 1.72), (2.2, 1.7, 0.1), C["snow"])
+    for dx in (-1.25, 1.25):
+        for dy in (-0.85, 0.85): box(f"car{i}_wh{dx}{dy}", (x + dx, y + dy, 0.35), (0.7, 0.25, 0.7), C["black"])
+    box(f"car{i}_hl", (x + 1.92, y, 0.8), (0.05, 1.3, 0.2), mat("hl", (1, 0.95, 0.7), emit=1.5))
 def fcs_of(act):
     try: return list(act.fcurves)
     except AttributeError: return [fc for l in act.layers for st in l.strips for cb in st.channelbags for fc in cb.fcurves]
+# eased motion: short gaps ease (bezier); long holds stay put, then ease over the last 8 frames;
+# never ease across a cut or for visibility/light switches
+CUTS = {F(v[0]) for v in SHOTS.values()}
 for act in bpy.data.actions:
     for fc in fcs_of(act):
-        for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
+        kps = fc.keyframe_points
+        if fc.data_path in ("hide_render", "energy") or len(kps) < 2:
+            for kp in kps: kp.interpolation = "CONSTANT"
+            continue
+        pts = sorted((kp.co[0], kp.co[1]) for kp in kps)
+        add = []
+        for (f0, v0), (f1, v1) in zip(pts, pts[1:]):
+            if f1 - f0 > 15 and int(f1) not in CUTS and abs(v1 - v0) > 1e-6: add.append((f1 - 8, v0))
+        for f, v in add: kps.insert(f, v, options={"FAST"})
+        fc.update()
+        pts = list(kps)
+        for k0, k1 in zip(pts, pts[1:]):
+            g = k1.co[0] - k0.co[0]
+            if int(k1.co[0]) in CUTS or (g > 15 and abs(k1.co[1] - k0.co[1]) > 1e-6) or abs(k1.co[1] - k0.co[1]) < 1e-9:
+                k0.interpolation = "CONSTANT"
+            else:
+                k0.interpolation = "BEZIER"; k0.handle_right_type = "AUTO_CLAMPED"; k1.handle_left_type = "AUTO_CLAMPED"
+        pts[-1].interpolation = "CONSTANT"
+        fc.update()
+
+# toy-like bevelled edges on every block
+for o in bpy.data.objects:
+    if o.type != "MESH" or o.name.startswith(("cloud", "bunting", "fences", "ground", "road")) or len(o.data.vertices) != 8: continue
+    d = min(o.dimensions) if min(o.dimensions) > 0 else 0.1
+    sc = max(min(o.scale), 1e-3)
+    bv = o.modifiers.new("bev", "BEVEL"); bv.width = min(0.06, 0.22 * d) / sc; bv.segments = 2; bv.limit_method = "NONE"; bv.use_clamp_overlap = True
 
 # ---------- cameras ----------
 def cam(name, keys, lens=28):

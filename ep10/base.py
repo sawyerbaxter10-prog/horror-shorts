@@ -161,7 +161,7 @@ def tree(name, x, y, s=1.0):
     box(name + "_s2", (x, y, 5.45 * s), (1.7 * s, 1.7 * s, 0.14 * s), C["snow"])
 
 
-sunl = bpy.data.lights.new("sun", "SUN"); sunl.energy = 6.5; sunl.color = (1, 0.95, 0.85); sunl.angle = math.radians(1.5)
+sunl = bpy.data.lights.new("sun", "SUN"); sunl.energy = 6.5; sunl.color = (1, 0.95, 0.85); sunl.angle = math.radians(3.0)
 SUN_D = Vector((0.62, 0.42, -0.66)).normalized()
 sun = bpy.data.objects.new("sun", sunl); S.collection.objects.link(sun)
 sun.rotation_euler = SUN_D.to_track_quat("-Z", "Y").to_euler()
