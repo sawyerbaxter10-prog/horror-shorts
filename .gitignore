@@ -64,3 +64,9 @@ ep11/chk/
 ep11/*.mp4
 ep11/*.wav
 ep11/*.log
+ep12/fr*/
+ep12/test/
+ep12/chk/
+ep12/*.mp4
+ep12/*.wav
+ep12/*.log

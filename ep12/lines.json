@@ -1,0 +1,98 @@
+[
+ {
+  "text": "In this town, never count the people at the bus stop.",
+  "tag": "rule",
+  "start": 0.2,
+  "end": 2.7260416666666667
+ },
+ {
+  "text": "Mister Dobbs counted six.",
+  "tag": "ex1",
+  "start": 3.176041666666667,
+  "end": 4.931875000000001
+ },
+ {
+  "text": "Then he counted again. Seven.",
+  "tag": "ex1b",
+  "start": 5.231875,
+  "end": 7.072708333333333
+ },
+ {
+  "text": "He's been waiting for the bus for eleven years.",
+  "tag": "ex1c",
+  "start": 7.372708333333333,
+  "end": 9.764999999999999
+ },
+ {
+  "text": "Missus Reyes counted from her front porch.",
+  "tag": "ex2",
+  "start": 10.314999999999998,
+  "end": 12.644249999999998
+ },
+ {
+  "text": "Eight.",
+  "tag": "ex2b",
+  "start": 12.944249999999997,
+  "end": 13.515749999999997
+ },
+ {
+  "text": "The eighth one was standing right behind her.",
+  "tag": "ex2c",
+  "start": 13.865749999999997,
+  "end": 16.152624999999997
+ },
+ {
+  "text": "Pastor Bell said it was a silly rule. He counted twenty.",
+  "tag": "ex3",
+  "start": 16.702624999999998,
+  "end": 19.841041666666666
+ },
+ {
+  "text": "The bus stop only fits nine.",
+  "tag": "ex3b",
+  "start": 20.141041666666663,
+  "end": 22.166291666666663
+ },
+ {
+  "text": "The rest were standing on his lawn.",
+  "tag": "ex3c",
+  "start": 22.416291666666663,
+  "end": 24.338874999999994
+ },
+ {
+  "text": "But Milo? Milo counts them every morning. Out loud.",
+  "tag": "milo",
+  "start": 25.038874999999994,
+  "end": 28.081124999999993
+ },
+ {
+  "text": "And every morning, there's one less.",
+  "tag": "milo2",
+  "start": 28.431124999999994,
+  "end": 30.28854166666666
+ },
+ {
+  "text": "Today, I walked past the bus stop. I didn't count.",
+  "tag": "me",
+  "start": 30.98854166666666,
+  "end": 33.495916666666666
+ },
+ {
+  "text": "But Milo looked right at me, and said...",
+  "tag": "me2",
+  "start": 33.84591666666666,
+  "end": 35.80266666666666
+ },
+ {
+  "text": "Eight.",
+  "tag": "me3",
+  "start": 36.40266666666666,
+  "end": 37.06775
+ },
+ {
+  "text": "Go back and count them. I'll wait.",
+  "tag": "final",
+  "start": 38.66775,
+  "end": 40.75666666666667
+ }
+]
