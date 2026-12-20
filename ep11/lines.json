@@ -1,0 +1,98 @@
+[
+ {
+  "text": "In this town, never tell the new neighbor your name.",
+  "tag": "rule",
+  "start": 0.2,
+  "end": 2.7769583333333334
+ },
+ {
+  "text": "Mister Kemp told her his. Just to be polite.",
+  "tag": "ex1",
+  "start": 3.2269583333333336,
+  "end": 5.578416666666667
+ },
+ {
+  "text": "Now there are two Mister Kemps. Only one of them blinks.",
+  "tag": "ex1b",
+  "start": 5.878416666666667,
+  "end": 8.769208333333333
+ },
+ {
+  "text": "His wife still isn't sure which one she kept.",
+  "tag": "ex1c",
+  "start": 9.069208333333332,
+  "end": 11.396458333333332
+ },
+ {
+  "text": "Missus Alvarez only told her first name.",
+  "tag": "ex2",
+  "start": 11.946458333333332,
+  "end": 14.366166666666665
+ },
+ {
+  "text": "Now the neighbor's name tag says Rosa.",
+  "tag": "ex2b",
+  "start": 14.666166666666665,
+  "end": 17.071041666666666
+ },
+ {
+  "text": "And Missus Alvarez can't remember who that is.",
+  "tag": "ex2c",
+  "start": 17.321041666666666,
+  "end": 19.887249999999998
+ },
+ {
+  "text": "The Pruitt brothers never said a word. They just waved.",
+  "tag": "ex3",
+  "start": 20.43725,
+  "end": 23.125874999999997
+ },
+ {
+  "text": "She guessed both names anyway.",
+  "tag": "ex3b",
+  "start": 23.425874999999998,
+  "end": 25.31445833333333
+ },
+ {
+  "text": "Their house has been for sale for nine years.",
+  "tag": "ex3c",
+  "start": 25.664458333333332,
+  "end": 28.121375
+ },
+ {
+  "text": "But Milo? Milo walked right up and told her his name.",
+  "tag": "milo",
+  "start": 28.821375,
+  "end": 31.771125
+ },
+ {
+  "text": "She dropped the pie.",
+  "tag": "milo2",
+  "start": 32.121125,
+  "end": 33.319875
+ },
+ {
+  "text": "The moving truck was gone by sunset.",
+  "tag": "milo3",
+  "start": 33.569875,
+  "end": 35.612
+ },
+ {
+  "text": "Today, a new neighbor moved in across from me.",
+  "tag": "me",
+  "start": 36.312000000000005,
+  "end": 38.792500000000004
+ },
+ {
+  "text": "I haven't said a word.",
+  "tag": "me2",
+  "start": 39.142500000000005,
+  "end": 40.47854166666667
+ },
+ {
+  "text": "So why does her pie already say my name?",
+  "tag": "final",
+  "start": 42.37854166666667,
+  "end": 44.887708333333336
+ }
+]
