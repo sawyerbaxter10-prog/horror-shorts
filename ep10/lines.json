@@ -1,0 +1,92 @@
+[
+ {
+  "text": "In this town, if your shadow walks away, never follow it.",
+  "tag": "rule",
+  "start": 0.2,
+  "end": 3.1647083333333335
+ },
+ {
+  "text": "Mister Dale followed his. Two blocks. Into the old car wash.",
+  "tag": "ex1",
+  "start": 3.6147083333333336,
+  "end": 7.019208333333334
+ },
+ {
+  "text": "His shadow came out. He didn't.",
+  "tag": "ex1b",
+  "start": 7.319208333333333,
+  "end": 9.155375
+ },
+ {
+  "text": "Now it shovels his driveway. Every Sunday at two fourteen.",
+  "tag": "ex1c",
+  "start": 9.455374999999998,
+  "end": 12.961333333333332
+ },
+ {
+  "text": "Missus Ortiz didn't follow hers. She waited eleven years.",
+  "tag": "ex2",
+  "start": 13.511333333333333,
+  "end": 16.850041666666666
+ },
+ {
+  "text": "Yesterday, it came back. Taller.",
+  "tag": "ex2b",
+  "start": 17.150041666666667,
+  "end": 19.081208333333333
+ },
+ {
+  "text": "The Henderson brothers followed theirs together.",
+  "tag": "ex3",
+  "start": 19.681208333333334,
+  "end": 22.090583333333335
+ },
+ {
+  "text": "Now their yard has three shadows. Standing perfectly still.",
+  "tag": "ex3b",
+  "start": 22.390583333333336,
+  "end": 25.674791666666668
+ },
+ {
+  "text": "Nobody's casting them.",
+  "tag": "ex3c",
+  "start": 25.97479166666667,
+  "end": 27.598208333333336
+ },
+ {
+  "text": "But Milo? Milo never had a shadow. Not even at noon.",
+  "tag": "milo",
+  "start": 28.398208333333336,
+  "end": 31.546750000000003
+ },
+ {
+  "text": "Yesterday, he walked down Main Street,",
+  "tag": "milo2",
+  "start": 31.94675,
+  "end": 33.93900000000001
+ },
+ {
+  "text": "and every shadow in town got up and followed him.",
+  "tag": "milo3",
+  "start": 34.089000000000006,
+  "end": 36.760625000000005
+ },
+ {
+  "text": "Mine went too.",
+  "tag": "me",
+  "start": 37.46062500000001,
+  "end": 38.56441666666667
+ },
+ {
+  "text": "So I followed it.",
+  "tag": "me2",
+  "start": 38.914416666666675,
+  "end": 39.95783333333334
+ },
+ {
+  "text": "Hi. I'm the one that came back.",
+  "tag": "final",
+  "start": 41.85783333333334,
+  "end": 43.60962500000001
+ }
+]

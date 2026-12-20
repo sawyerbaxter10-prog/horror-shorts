@@ -52,3 +52,8 @@ ep9/test/
 ep9/*.mp4
 ep9/*.wav
 ep9/*.log
+ep10/fr*/
+ep10/test/
+ep10/*.mp4
+ep10/*.wav
+ep10/*.log
