@@ -70,3 +70,16 @@ ep12/chk/
 ep12/*.mp4
 ep12/*.wav
 ep12/*.log
+story/*/fr/
+story/*/test/
+story/*/test2/
+story/*/chk/
+story/*/*.wav
+story/*/*.mp4
+story/*/*.m4a
+story/*/*.log
+story/*/*.png
+*.wav
+*.mp4
+*.m4a
+story/*/fr2/
