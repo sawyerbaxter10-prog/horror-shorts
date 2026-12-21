@@ -1,0 +1,170 @@
+[
+ {
+  "text": "In this town, whoever blows the biggest bubble... gets the keys to the candy factory.",
+  "tag": "rule",
+  "spk": "N",
+  "start": 0.25,
+  "end": 5.2476666666666665
+ },
+ {
+  "text": "I've been practicing for one whole year.",
+  "tag": "year",
+  "spk": "N",
+  "start": 5.597666666666666,
+  "end": 7.553749999999999
+ },
+ {
+  "text": "And my little cousin Bean is my coach.",
+  "tag": "coach",
+  "spk": "N",
+  "start": 7.703749999999999,
+  "end": 9.837708333333332
+ },
+ {
+  "text": "Chew harder!",
+  "tag": "cp1",
+  "spk": "B",
+  "start": 9.987708333333332,
+  "end": 10.708708333333332
+ },
+ {
+  "text": "That's the only tip Bean knows.",
+  "tag": "tip",
+  "spk": "N",
+  "start": 10.958708333333332,
+  "end": 12.748583333333332
+ },
+ {
+  "text": "Bubble number one... popped all over my face.",
+  "tag": "b1",
+  "spk": "N",
+  "start": 13.148583333333333,
+  "end": 15.8005
+ },
+ {
+  "text": "My eyebrows are still pink.",
+  "tag": "brows",
+  "spk": "N",
+  "start": 16.0005,
+  "end": 17.516583333333333
+ },
+ {
+  "text": "Chew harder!",
+  "tag": "cp2",
+  "spk": "B",
+  "start": 17.716583333333332,
+  "end": 18.437583333333333
+ },
+ {
+  "text": "Bubble number two got so big... it lifted me off the ground.",
+  "tag": "b2",
+  "spk": "N",
+  "start": 18.687583333333333,
+  "end": 22.156416666666665
+ },
+ {
+  "text": "I floated right past my teacher's window. She still gave me homework.",
+  "tag": "float",
+  "spk": "N",
+  "start": 22.356416666666668,
+  "end": 26.461291666666668
+ },
+ {
+  "text": "Bubble number three popped on Mister Waffles.",
+  "tag": "b3",
+  "spk": "N",
+  "start": 26.861291666666666,
+  "end": 29.397416666666665
+ },
+ {
+  "text": "Mister Waffles is a dog. Now he's a pink dog.",
+  "tag": "dog",
+  "spk": "N",
+  "start": 29.547416666666667,
+  "end": 32.52370833333333
+ },
+ {
+  "text": "Then the whole street went quiet.",
+  "tag": "quiet",
+  "spk": "N",
+  "start": 32.973708333333335,
+  "end": 34.50179166666667
+ },
+ {
+  "text": "Count Chewla rolled in with a bubble machine.",
+  "tag": "count",
+  "spk": "N",
+  "start": 34.80179166666667,
+  "end": 37.27483333333333
+ },
+ {
+  "text": "Out of my way, tiny chewers. Machines always win!",
+  "tag": "villain",
+  "spk": "C",
+  "start": 37.57483333333333,
+  "end": 41.83620833333333
+ },
+ {
+  "text": "His bubble was so big... it blocked out the sun.",
+  "tag": "sun",
+  "spk": "N",
+  "start": 42.18620833333333,
+  "end": 44.957625
+ },
+ {
+  "text": "Then Bean climbed on the fountain...",
+  "tag": "fountain",
+  "spk": "N",
+  "start": 45.357625,
+  "end": 47.142916666666665
+ },
+ {
+  "text": "Chew harder!",
+  "tag": "cp3",
+  "spk": "B",
+  "start": 47.29291666666666,
+  "end": 48.01391666666666
+ },
+ {
+  "text": "So the whole town chewed. Grandmas. Babies. Even Mister Waffles.",
+  "tag": "town",
+  "spk": "N",
+  "start": 48.313916666666664,
+  "end": 52.70399999999999
+ },
+ {
+  "text": "We stuck it all together... and I blew.",
+  "tag": "blew",
+  "spk": "N",
+  "start": 53.004,
+  "end": 55.20883333333333
+ },
+ {
+  "text": "Our bubble bumped his bubble... and his popped.",
+  "tag": "bump",
+  "spk": "N",
+  "start": 55.50883333333333,
+  "end": 57.90608333333333
+ },
+ {
+  "text": "Somebody... unstick me!",
+  "tag": "stuck",
+  "spk": "C",
+  "start": 58.206083333333325,
+  "end": 60.22929166666666
+ },
+ {
+  "text": "I got the golden keys.",
+  "tag": "keys",
+  "spk": "N",
+  "start": 60.579291666666656,
+  "end": 61.92558333333332
+ },
+ {
+  "text": "But when we opened the factory... a giant bubble rolled out. And someone was inside it.",
+  "tag": "cliff",
+  "spk": "N",
+  "start": 62.27558333333332,
+  "end": 67.39483333333332
+ }
+]
