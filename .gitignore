@@ -83,3 +83,5 @@ story/*/*.png
 *.mp4
 *.m4a
 story/*/fr2/
+story/*/clip/
+story/*/test*/
