@@ -1,0 +1,170 @@
+[
+ {
+  "text": "In this town... every time you laugh, you float.",
+  "tag": "rule",
+  "spk": "N",
+  "start": 0.25,
+  "end": 2.7549166666666665
+ },
+ {
+  "text": "A little giggle? You float a little. A big belly laugh? Bye-bye!",
+  "tag": "rule2",
+  "spk": "N",
+  "start": 3.0549166666666663,
+  "end": 6.2969583333333325
+ },
+ {
+  "text": "That's why everybody here wears heavy boots.",
+  "tag": "boots",
+  "spk": "N",
+  "start": 6.596958333333333,
+  "end": 9.136041666666667
+ },
+ {
+  "text": "I'm Ollie. And this is Biscuit, my tiny hamster.",
+  "tag": "intro",
+  "spk": "N",
+  "start": 9.436041666666666,
+  "end": 12.339458333333333
+ },
+ {
+  "text": "Tickle time!",
+  "tag": "cp1",
+  "spk": "P",
+  "start": 12.489458333333333,
+  "end": 13.249166666666667
+ },
+ {
+  "text": "Tickle number one... at breakfast.",
+  "tag": "t1",
+  "spk": "N",
+  "start": 13.549166666666666,
+  "end": 15.38625
+ },
+ {
+  "text": "I floated straight up. My cereal floated with me.",
+  "tag": "cereal",
+  "spk": "N",
+  "start": 15.536249999999999,
+  "end": 18.557499999999997
+ },
+ {
+  "text": "Tickle time!",
+  "tag": "cp2",
+  "spk": "P",
+  "start": 18.857499999999998,
+  "end": 19.61720833333333
+ },
+ {
+  "text": "Tickle number two... the ice cream man.",
+  "tag": "t2",
+  "spk": "N",
+  "start": 19.86720833333333,
+  "end": 22.21533333333333
+ },
+ {
+  "text": "He laughed so hard, his whole truck floated away.",
+  "tag": "truck",
+  "spk": "N",
+  "start": 22.365333333333332,
+  "end": 25.228708333333334
+ },
+ {
+  "text": "Tickle number three... Grandma. She floated over the rooftops... and kept knitting.",
+  "tag": "t3",
+  "spk": "N",
+  "start": 25.52870833333333,
+  "end": 29.937541666666664
+ },
+ {
+  "text": "Then the giggles stopped.",
+  "tag": "stop",
+  "spk": "N",
+  "start": 30.387541666666664,
+  "end": 31.619749999999996
+ },
+ {
+  "text": "Doctor Frown rolled in on his giant Grump Machine.",
+  "tag": "doc",
+  "spk": "N",
+  "start": 31.969749999999998,
+  "end": 34.90091666666667
+ },
+ {
+  "text": "No more laughing! Everyone stays on the ground... forever!",
+  "tag": "villain",
+  "spk": "D",
+  "start": 35.200916666666664,
+  "end": 39.55054166666666
+ },
+ {
+  "text": "His machine sucked every giggle out of town.",
+  "tag": "suck",
+  "spk": "N",
+  "start": 39.90054166666666,
+  "end": 42.212083333333325
+ },
+ {
+  "text": "Even the ice cream truck came crashing down.",
+  "tag": "down",
+  "spk": "N",
+  "start": 42.41208333333333,
+  "end": 44.70945833333333
+ },
+ {
+  "text": "Then Biscuit climbed up onto the machine...",
+  "tag": "climb",
+  "spk": "N",
+  "start": 45.10945833333333,
+  "end": 47.182291666666664
+ },
+ {
+  "text": "Tickle time!",
+  "tag": "cp3",
+  "spk": "P",
+  "start": 47.33229166666666,
+  "end": 48.092
+ },
+ {
+  "text": "He tickled Doctor Frown, right on his feet.",
+  "tag": "feet",
+  "spk": "N",
+  "start": 48.342,
+  "end": 50.742875
+ },
+ {
+  "text": "Doctor Frown snorted... then giggled... then laughed his biggest laugh ever.",
+  "tag": "laugh",
+  "spk": "N",
+  "start": 50.942875,
+  "end": 55.416916666666665
+ },
+ {
+  "text": "He floated up, machine and all. And every giggle burst back out.",
+  "tag": "burst",
+  "spk": "N",
+  "start": 55.666916666666665,
+  "end": 59.50308333333333
+ },
+ {
+  "text": "Put me down! This is... actually fun!",
+  "tag": "fun",
+  "spk": "D",
+  "start": 59.80308333333333,
+  "end": 62.98970833333333
+ },
+ {
+  "text": "The whole town laughed... and floated, all together.",
+  "tag": "win",
+  "spk": "N",
+  "start": 63.28970833333333,
+  "end": 66.03224999999999
+ },
+ {
+  "text": "But Doctor Frown floated so high... he bumped the moon. And the moon... started laughing.",
+  "tag": "cliff",
+  "spk": "N",
+  "start": 66.38225,
+  "end": 71.62604166666667
+ }
+]

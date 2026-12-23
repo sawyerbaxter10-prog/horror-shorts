@@ -85,3 +85,5 @@ story/*/*.png
 story/*/fr2/
 story/*/clip/
 story/*/test*/
+story/*/render_*.log
+story/*/fr*/
